@@ -3,8 +3,8 @@ package dev.slne.surf.trophy.paper.command
 import com.github.shynixn.mccoroutine.folia.launch
 import dev.jorel.commandapi.kotlindsl.*
 import dev.slne.surf.api.paper.inventory.framework.open
-import dev.slne.surf.core.api.common.player.SurfPlayer
-import dev.slne.surf.core.api.paper.command.argument.surfOfflinePlayerArgument
+import dev.slne.surf.core.api.paper.command.argument.offlinePlayerArgument
+import dev.slne.surf.core.api.player.SurfPlayer
 import dev.slne.surf.trophy.api.trophy.Trophy
 import dev.slne.surf.trophy.core.client.command.TrophyMessages
 import dev.slne.surf.trophy.core.client.command.giveMessage
@@ -36,7 +36,7 @@ fun trophyCommand() = commandTree("trophy") {
         ownTrophiesMenu.open(player, mapOf("player" to trophyPlayer))
     }
 
-    surfOfflinePlayerArgument("target") {
+    offlinePlayerArgument("target") {
         withPermission(PermissionRegistry.COMMAND_TROPHY_OTHERS)
 
         playerExecutor { player, args ->
@@ -129,7 +129,7 @@ fun trophyCommand() = commandTree("trophy") {
         }
 
         literalArgument("give") {
-            surfOfflinePlayerArgument("target") {
+            offlinePlayerArgument("target") {
                 trophyArgument("trophy") {
                     playerExecutor { player, args ->
                         val target: Deferred<SurfPlayer?> by args
@@ -146,7 +146,7 @@ fun trophyCommand() = commandTree("trophy") {
         }
 
         literalArgument("take") {
-            surfOfflinePlayerArgument("target") {
+            offlinePlayerArgument("target") {
                 trophyArgument("trophy") {
                     playerExecutor { player, args ->
                         val target: Deferred<SurfPlayer?> by args
