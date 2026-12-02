@@ -8,8 +8,8 @@ import dev.slne.surf.api.minestom.command.dsl.playerExecutor
 import dev.slne.surf.api.minestom.command.dsl.playerExecutorSuspend
 import dev.slne.surf.api.minestom.coroutine.MinestomDispatchers
 import dev.slne.surf.api.minestom.inventory.framework.open
-import dev.slne.surf.core.api.common.player.SurfPlayer
-import dev.slne.surf.core.api.minestom.command.argument.surfOfflinePlayerArgument
+import dev.slne.surf.core.api.minestom.command.argument.offlinePlayerArgument
+import dev.slne.surf.core.api.player.SurfPlayer
 import dev.slne.surf.trophy.api.player.TrophyPlayer
 import dev.slne.surf.trophy.api.trophy.Trophy
 import dev.slne.surf.trophy.core.client.command.TrophyMessages
@@ -41,7 +41,7 @@ fun trophyCommand() = commandTree("trophy") {
         ownTrophiesMenu.open(player, mapOf("player" to trophyPlayer))
     }
 
-    surfOfflinePlayerArgument("target") {
+    offlinePlayerArgument("target") {
         withPermission(TrophyPermissions.COMMAND_TROPHY_OTHERS)
 
         playerExecutorSuspend { player, args ->
@@ -92,7 +92,7 @@ fun trophyCommand() = commandTree("trophy") {
         }
 
         literalArgument("give") {
-            surfOfflinePlayerArgument("target") {
+            offlinePlayerArgument("target") {
                 trophyArgument("trophy") {
                     playerExecutorSuspend { player, args ->
                         val target: Deferred<SurfPlayer?> by args
@@ -107,7 +107,7 @@ fun trophyCommand() = commandTree("trophy") {
         }
 
         literalArgument("take") {
-            surfOfflinePlayerArgument("target") {
+            offlinePlayerArgument("target") {
                 trophyArgument("trophy") {
                     playerExecutorSuspend { player, args ->
                         val target: Deferred<SurfPlayer?> by args
